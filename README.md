@@ -1,8 +1,20 @@
-# AI Grammar Corrector
+<div align="center">
+  <h1>AI Grammar Corrector</h1>
+  <p>Review suggested edits to short English text with a fine-tuned T5-Small model and a side-by-side Streamlit editor.</p>
+  <p>
+    <a href="https://akash-ai-grammar-main.streamlit.app/"><img src="https://img.shields.io/badge/Live_Demo-FF4B4B?style=for-the-badge&amp;logo=streamlit&amp;logoColor=white" alt="Live Demo" /></a>
+    <a href="#run-locally"><img src="https://img.shields.io/badge/Run_Locally-1D4ED8?style=for-the-badge" alt="Run Locally" /></a>
+    <a href="#small-evaluation-not-an-accuracy-claim"><img src="https://img.shields.io/badge/Benchmark-334155?style=for-the-badge" alt="Benchmark" /></a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&amp;logo=streamlit&amp;logoColor=white" alt="Streamlit" />
+    <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch" />
+    <img src="https://img.shields.io/badge/Hugging_Face-C47F00?style=for-the-badge&amp;logo=huggingface&amp;logoColor=white" alt="Hugging Face" />
+  </p>
+</div>
 
-[Open the live demo](https://akash-ai-grammar-main.streamlit.app/)
-
-A Streamlit app that suggests corrections to short English text. It runs the T5-Small checkpoint with this project's fine-tuned LoRA adapter. Review the original and suggested wording side by side, see additions and removals, and download the result.
+---
 
 Try **He go to school every day.** → **He goes to school every day.**
 
