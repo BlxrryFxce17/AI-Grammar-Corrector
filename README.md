@@ -2,7 +2,7 @@
   <h1>AI Grammar Corrector</h1>
   <p>Review suggested edits to short English text with a fine-tuned T5-Small model and a side-by-side Streamlit editor.</p>
   <p>
-    <a href="https://akash-ai-grammar-main.streamlit.app/"><img src="https://img.shields.io/badge/Live_Demo-FF4B4B?style=for-the-badge&amp;logo=streamlit&amp;logoColor=white" alt="Live Demo" /></a>
+    <a href="https://ai-grammar-main.streamlit.app/"><img src="https://img.shields.io/badge/Live_Demo-FF4B4B?style=for-the-badge&amp;logo=streamlit&amp;logoColor=white" alt="Live Demo" /></a>
     <a href="#run-locally"><img src="https://img.shields.io/badge/Run_Locally-1D4ED8?style=for-the-badge" alt="Run Locally" /></a>
     <a href="#small-evaluation-not-an-accuracy-claim"><img src="https://img.shields.io/badge/Benchmark-334155?style=for-the-badge" alt="Benchmark" /></a>
   </p>
