@@ -1,6 +1,6 @@
 # AI Grammar Corrector
 
-[Open the live demo](https://akash-ai-grammar-corrector.streamlit.app/)
+[Open the live demo](https://akash-ai-grammar-main.streamlit.app/)
 
 A Streamlit app that suggests corrections to short English text. It runs the T5-Small checkpoint with this project's fine-tuned LoRA adapter. Review the original and suggested wording side by side, see additions and removals, and download the result.
 

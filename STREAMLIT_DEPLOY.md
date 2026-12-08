@@ -1,6 +1,6 @@
 # Streamlit Cloud deployment
 
-Deploy `BlxrryFxce17/AI-Grammar-Corrector` from branch `main`, entry point `app_streamlit.py`, using Python 3.12. No secrets are required. The public app is intended to use `akash-ai-grammar-corrector.streamlit.app`.
+Deploy `BlxrryFxce17/AI-Grammar-Corrector` from branch `main`, entry point `app_streamlit.py`, using Python 3.12. No secrets are required. The public app uses `akash-ai-grammar-main.streamlit.app`.
 
 The app loads the tracked LoRA adapter and a pinned, public T5-Small base checkpoint. The first submitted correction can take longer on a fresh process. The model is cached until the process restarts. On the public deployment, the dashboard is capped at 20 rows and does not load a separate BERTScore model.
 
