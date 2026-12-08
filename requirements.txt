@@ -1,6 +1,11 @@
-torch
-transformers
-peft
-datasets
-accelerate
-sentencepiece
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu; sys_platform == "linux"
+torch==2.8.0; sys_platform != "linux"
+transformers==4.55.4
+peft==0.17.1
+accelerate==1.10.1
+sentencepiece==0.2.1
+safetensors>=0.4.3,<1
+streamlit==1.52.1
+nltk==3.9.2
+rouge-score==0.1.2
