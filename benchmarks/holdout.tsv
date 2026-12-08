@@ -1,0 +1,25 @@
+category	input	accepted
+agreement	Each of the servers have a backup.	Each of the servers has a backup.
+tense	Last night we eat dinner outside.	Last night we ate dinner outside. || Last night, we ate dinner outside.
+articles	It was an unusual day.	It was an unusual day.
+articles	Please put the coins in a envelope.	Please put the coins in an envelope.
+prepositions	I apologized for the delay.	I apologized for the delay.
+prepositions	They are waiting since two hours.	They have been waiting for two hours.
+pronouns	The letter was written by she.	The letter was written by her.
+word_order	Do you know where are my shoes?	Do you know where my shoes are?
+number_countability	There are five box on the shelf.	There are five boxes on the shelf.
+punctuation	Before dinner I took a short walk.	Before dinner, I took a short walk. || Before dinner I took a short walk.
+spelling	We seperated the receipts into two piles.	We separated the receipts into two piles.
+capitalization	please ask ananya about the friday meeting.	Please ask Ananya about the Friday meeting.
+clean	The postcode is not part of this form.	The postcode is not part of this form.
+clean	Please do not guess my password.	Please do not guess my password.
+fragments	Out of office until Tuesday.	Out of office until Tuesday.
+fragments	See you soon.	See you soon.
+entities	Contact dev.demo@example.org if the build fail.	Contact dev.demo@example.org if the build fails.
+entities	The stock count are 4,902.	The stock count is 4,902.
+entities	The label says RX-209.	The label says RX-209.
+entities	We were charged €15.80 on 12/01/2026.	We were charged €15.80 on 12/01/2026.
+meaning	Do not share the invite outside this team.	Do not share the invite outside this team.
+meaning	She never forgets her access card.	She never forgets her access card.
+multi_sentence	I has a spare key. It is in the top drawer.	I have a spare key. It is in the top drawer.
+multi_sentence	The buses was late. We took a taxi.	The buses were late. We took a taxi.

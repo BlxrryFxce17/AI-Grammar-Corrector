@@ -1,22 +1,14 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-import torch
 import difflib
 from html import escape
-from pathlib import Path
-from threading import Lock
 from nltk.translate.bleu_score import corpus_bleu, SmoothingFunction
 from rouge_score import rouge_scorer
 from nltk.metrics import edit_distance
-from transformers import T5ForConditionalGeneration, T5Tokenizer
-from peft import PeftModel
-import warnings
-from transformers.utils import logging
 import altair as alt
 
-warnings.filterwarnings("ignore")
-logging.set_verbosity_error()
+from grammar_core import MAX_EVAL_ROWS, MAX_INPUT_CHARS, correct_grammar
 
 # ---------------------------------------
 # Page & Theme Styling
@@ -31,35 +23,6 @@ section.main > div { border-radius: 10px; background: #ffffff; padding: 15px; }
 """, unsafe_allow_html=True)
 
 # ---------------------------------------
-# Cache Model Load (for fast startup!)
-# ---------------------------------------
-MAX_INPUT_TOKENS = 128
-MAX_EVAL_ROWS = 20
-MODEL_PATH = Path(__file__).resolve().parent / "grammar_model_lora"
-
-
-@st.cache_resource(show_spinner="Loading the grammar model the first time…")
-def load_model():
-    torch.set_num_threads(2)
-    tokenizer = T5Tokenizer.from_pretrained(MODEL_PATH, local_files_only=True)
-    base_model = T5ForConditionalGeneration.from_pretrained(
-        "google-t5/t5-small", use_safetensors=True, low_cpu_mem_usage=True
-    )
-    model = PeftModel.from_pretrained(base_model, MODEL_PATH).eval()
-    return model, tokenizer, Lock()
-
-
-def fix_grammar(sentence, max_tokens=150):
-    model, tokenizer, lock = load_model()
-    inputs = tokenizer("fix: " + sentence.strip(), return_tensors="pt")
-    if inputs.input_ids.shape[1] > MAX_INPUT_TOKENS:
-        raise ValueError("This text is too long for the model. Try a shorter sentence or paragraph.")
-    with lock, torch.inference_mode():
-        output_ids = model.generate(**inputs, max_new_tokens=max_tokens, num_beams=4)
-    return tokenizer.decode(output_ids[0], skip_special_tokens=True).strip()
-
-
-# ---------------------------------------
 # Explain/Linguistic Change Function
 # ---------------------------------------
 def explain_changes(original, corrected):
@@ -67,8 +30,8 @@ def explain_changes(original, corrected):
     added = [w[2:] for w in diff if w.startswith('+ ')]
     removed = [w[2:] for w in diff if w.startswith('- ')]
     return (
-        f"**Added words:** {', '.join(added) if added else 'None'}\n"
-        f"**Removed words:** {', '.join(removed) if removed else 'None'}"
+        f"Added words: {', '.join(added) if added else 'None'}\n"
+        f"Removed words: {', '.join(removed) if removed else 'None'}"
     )
 
 def highlight_changes(original, corrected):
@@ -96,13 +59,14 @@ st.sidebar.caption("The first correction can take longer while the model loads."
 # ---------------------------------------
 if page == "🪶 Grammar Correction":
     st.markdown("<h1 style='text-align:center;'>🪶 Grammar Correction AI</h1>", unsafe_allow_html=True)
-    st.markdown("<p style='text-align:center;'>Write/paste any sentence. Get fluent corrections and a side-by-side view of the changes.</p>", unsafe_allow_html=True)
+    st.markdown("Paste English text to get a suggested correction and compare the changes.")
+    st.caption("Check names and meaning before using a suggestion. Avoid submitting private or confidential text.")
     st.divider()
 
     col1, col2 = st.columns(2)
     with col1:
         st.subheader("✏️ Input Text")
-        text_input = st.text_area("Enter your sentence…", key="source_text", max_chars=1000, height=250, placeholder="Type or paste text here…")
+        text_input = st.text_area("Enter your sentence…", key="source_text", max_chars=MAX_INPUT_CHARS, height=250, placeholder="Type or paste text here…")
     with col2:
         st.subheader("✅ Corrected Text")
         result_box = st.empty()
@@ -129,21 +93,31 @@ if page == "🪶 Grammar Correction":
         else:
             try:
                 with st.spinner("Correcting grammar…"):
-                    corrected = fix_grammar(text_input, max_tokens=max_tokens)
-                st.session_state["correction"] = (text_input, corrected)
+                    suggestion = correct_grammar(text_input, max_tokens=max_tokens)
+                st.session_state["correction"] = (text_input, suggestion.text, suggestion.notice)
             except ValueError as exc:
                 st.warning(str(exc))
             except (OSError, RuntimeError):
                 st.error("The model could not complete this correction. Try again in a moment.")
 
     if "correction" in st.session_state:
-        source, corrected = st.session_state["correction"]
-        result_box.text_area("Output", value=corrected, height=250, disabled=True)
-        st.markdown("### 🔍 Differences")
-        st.markdown(highlight_changes(source, corrected), unsafe_allow_html=True)
-        st.markdown("### Word-level changes")
-        st.markdown(explain_changes(source, corrected))
-        st.download_button("💾 Download corrected text", corrected, "corrected.txt", "text/plain")
+        source, corrected, notice = st.session_state["correction"]
+        # A result describes one exact input. Never present it for a newer edit.
+        if source != text_input:
+            st.session_state.pop("correction", None)
+            result_box.caption("Text changed. Select Fix Grammar to get a new suggestion.")
+        else:
+            result_box.text_area("Output", value=corrected, height=250, disabled=True)
+            if notice:
+                st.warning(notice)
+            if source.strip() == corrected and not notice:
+                st.info("The model suggested no changes.")
+            if source.strip() != corrected:
+                st.markdown("### 🔍 Differences")
+                st.caption("Red is removed; green is added.")
+                st.markdown(highlight_changes(source, corrected), unsafe_allow_html=True)
+                st.text(explain_changes(source, corrected))
+            st.download_button("💾 Download corrected text", corrected, "corrected.txt", "text/plain")
 
     st.subheader("💡 Try Examples:")
     examples = [
@@ -191,17 +165,20 @@ elif page == "📊 Evaluation Dashboard":
         data = pd.DataFrame(default_data)
 
     st.write("### 🧾 Test Data")
-    st.dataframe(data, use_container_width=True)
+    st.dataframe(data, width="stretch")
 
     run_eval = st.button("🚀 Run Evaluation")
     if run_eval:
         with st.spinner("Generating predictions and computing metrics…"):
             # Add model output and progress bar
             predictions = []
+            notices = []
             progress = st.progress(0)
             for i, row in enumerate(data["Input"]):
                 try:
-                    predictions.append(fix_grammar(row))
+                    result = correct_grammar(row)
+                    predictions.append(result.text)
+                    notices.append(result.notice or "")
                 except ValueError as exc:
                     st.warning(f"Row {i + 1}: {exc}")
                     st.stop()
@@ -210,6 +187,7 @@ elif page == "📊 Evaluation Dashboard":
                     st.stop()
                 progress.progress((i+1) / len(data))
             data["Model_Output"] = predictions
+            data["Notice"] = notices
 
             references = data["Expected"].tolist()
 
@@ -226,14 +204,14 @@ elif page == "📊 Evaluation Dashboard":
 
             # Accuracy, edit distance
             data["Exact_Match"] = data.apply(lambda x:
-                x["Model_Output"].strip().lower() == x["Expected"].strip().lower(), axis=1)
+                x["Model_Output"].strip() == x["Expected"].strip(), axis=1)
             data["Edit_Distance"] = data.apply(lambda x:
                 edit_distance(x["Model_Output"], x["Expected"]), axis=1)
-            accuracy = data["Exact_Match"].mean() * 100
+            exact_match = data["Exact_Match"].mean() * 100
 
         st.success("✅ Evaluation Completed!")
         st.write("### 📋 Model Results Comparison")
-        st.dataframe(data, use_container_width=True)
+        st.dataframe(data, width="stretch")
 
         # Executive Summary
         avg_edit = data["Edit_Distance"].mean()
@@ -241,37 +219,37 @@ elif page == "📊 Evaluation Dashboard":
         ### 📄 Model Summary
         - **ROUGE-L:** {rouge_l:.4f}
         - **BLEU:** {bleu:.4f}
-        - **Accuracy:** {accuracy:.2f}%
+        - **Exact match:** {exact_match:.2f}%
         - **Average Edit Distance:** {avg_edit:.2f}
         **Interpretation:**  
         ROUGE-L and BLEU measure similarity to the reference, not grammatical correctness.
-        Exact-match accuracy can miss valid alternatives. Edit distance counts character changes.
+        Exact match can miss valid alternatives. Edit distance counts character changes.
         """)
 
         # Metrics Comparison Bar Chart (Altair)
         chart_data = pd.DataFrame({
             "Metrics": ["ROUGE-L", "BLEU", "Exact match"],
-            "Values": [rouge_l, bleu, accuracy / 100]
+            "Values": [rouge_l, bleu, exact_match / 100]
         })
         bar_graph = alt.Chart(chart_data).mark_bar(color="#1f77b4").encode(
             x=alt.X("Metrics", sort=None),
             y="Values",
             tooltip=["Metrics", "Values"]
         ).properties(height=300)
-        st.altair_chart(bar_graph, use_container_width=True)
+        st.altair_chart(bar_graph, width="stretch")
 
         st.write("### 🔢 Edit Distance Per Sentence")
         st.line_chart(data[["Edit_Distance"]])
 
-        st.write("### 🥧 Correct vs Incorrect Sentences")
+        st.write("### 🥧 Exact matches and other outputs")
         pie_data = pd.DataFrame({
-            "Result": ["Correct", "Incorrect"],
+            "Result": ["Exact match", "Different from reference"],
             "Count": [data["Exact_Match"].sum(), len(data) - data["Exact_Match"].sum()]
         })
         pie_chart = alt.Chart(pie_data).mark_arc(innerRadius=40).encode(
             theta="Count", color="Result", tooltip=["Result", "Count"]
         ).properties(width=300, height=300)
-        st.altair_chart(pie_chart, use_container_width=True)
+        st.altair_chart(pie_chart, width="stretch")
 
         st.download_button("💾 Download Evaluation Report", data.to_csv(index=False),
                            "evaluation_report.csv", "text/csv")

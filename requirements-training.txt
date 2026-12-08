@@ -1,0 +1,11 @@
+# Optional dependencies for the original local training script.
+# Install a PyTorch build suitable for your hardware before running training.
+torch
+transformers==4.55.4
+peft==0.17.1
+accelerate==1.10.1
+datasets
+sentencepiece==0.2.1
+numpy
+matplotlib
+scikit-learn

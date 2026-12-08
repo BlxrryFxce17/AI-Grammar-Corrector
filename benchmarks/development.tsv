@@ -1,0 +1,72 @@
+category	input	accepted
+agreement	He go to school every day.	He goes to school every day.
+agreement	The list of items are on the desk.	The list of items is on the desk.
+agreement	My friends likes this cafe.	My friends like this cafe.
+agreement	There is three chairs in the room.	There are three chairs in the room.
+agreement	She don't like coffee.	She doesn't like coffee. || She does not like coffee.
+tense	Yesterday I go to the library.	Yesterday I went to the library.
+tense	She has wrote three letters.	She has written three letters.
+tense	By the time we arrived, they already left.	By the time we arrived, they had already left.
+tense	I have saw that movie twice.	I have seen that movie twice.
+tense	They was waiting for the bus.	They were waiting for the bus.
+articles	She is a engineer.	She is an engineer.
+articles	We waited for a hour.	We waited for an hour.
+articles	I bought an books for the trip.	I bought books for the trip. || I bought some books for the trip.
+articles	He took umbrella because it was raining.	He took an umbrella because it was raining. || He took the umbrella because it was raining.
+prepositions	She is interested on learning Python.	She is interested in learning Python.
+prepositions	We arrived to the station at noon.	We arrived at the station at noon.
+prepositions	He depends of his older sister.	He depends on his older sister.
+prepositions	I am good in mathematics.	I am good at mathematics.
+pronouns	Me and Priya went to the store.	Priya and I went to the store. || I and Priya went to the store.
+pronouns	The manager gave the form to he.	The manager gave the form to him.
+pronouns	That backpack is her.	That backpack is hers.
+pronouns	Her and I are working together.	She and I are working together. || I and she are working together.
+word_order	I don't know where is the station.	I don't know where the station is.
+word_order	Can you tell me what time is it?	Can you tell me what time it is?
+word_order	She asked me where did I live.	She asked me where I lived. || She asked me where I live.
+word_order	He explained me the problem.	He explained the problem to me.
+number_countability	These information are useful.	This information is useful.
+number_countability	We need two more chair.	We need two more chairs.
+number_countability	I have many homeworks tonight.	I have a lot of homework tonight. || I have much homework tonight.
+number_countability	The childrens are outside.	The children are outside.
+punctuation	Lets eat Grandma.	Let's eat, Grandma.
+punctuation	I bought apples oranges and pears.	I bought apples, oranges, and pears. || I bought apples, oranges and pears.
+punctuation	Are you ready.	Are you ready?
+punctuation	After the meeting we went home.	After the meeting, we went home. || After the meeting we went home.
+spelling	I definately want to recieve the package.	I definitely want to receive the package.
+spelling	This is the adress of the new office.	This is the address of the new office.
+spelling	The weather was realy beautifull today.	The weather was really beautiful today.
+spelling	They forgot there keys at home.	They forgot their keys at home.
+capitalization	i met riya in bengaluru on monday.	I met Riya in Bengaluru on Monday.
+capitalization	we are learning python at school.	We are learning Python at school.
+capitalization	last july i travelled to goa.	Last July I travelled to Goa. || Last July, I travelled to Goa. || Last July I traveled to Goa. || Last July, I traveled to Goa.
+capitalization	the project begins in december.	The project begins in December.
+clean	My neighbor walks her dog every morning.	My neighbor walks her dog every morning.
+clean	The colour of the sky changed after sunset.	The colour of the sky changed after sunset.
+clean	She said she might arrive late.	She said she might arrive late.
+clean	The results are not final.	The results are not final.
+clean	Jordan and Sam booked a table for two.	Jordan and Sam booked a table for two.
+clean	Please deploy the update after 6 p.m.	Please deploy the update after 6 p.m.
+clean	Neither answer is correct.	Neither answer is correct.
+clean	I'd rather stay home today.	I'd rather stay home today.
+fragments	No meetings today.	No meetings today.
+fragments	On the kitchen table.	On the kitchen table.
+fragments	Thanks for the quick reply!	Thanks for the quick reply!
+fragments	For the next three weeks.	For the next three weeks.
+entities	The invoice total are ₹2,450.75.	The invoice total is ₹2,450.75.
+entities	Satyukt was founded in 2018.	Satyukt was founded in 2018.
+entities	Please send updates to priya.test@example.com.	Please send updates to priya.test@example.com.
+entities	The guide at https://example.com/help have changed.	The guide at https://example.com/help has changed.
+entities	Her room number are B-204.	Her room number is B-204.
+entities	Akash owe Nandini $17.50.	Akash owes Nandini $17.50.
+entities	Demo ID B2-47 are shown on the badge.	Demo ID B2-47 is shown on the badge.
+meaning	Do not unlock the door until 8.	Do not unlock the door until 8.
+meaning	The pharmacy doesn't open before 10 a.m.	The pharmacy doesn't open before 10 a.m.
+meaning	She did not agreed to the changes.	She did not agree to the changes. || She didn't agree to the changes.
+meaning	I might lose the receipt if I leave it here.	I might lose the receipt if I leave it here.
+meaning	We can deliver on Thursday, but not on Friday.	We can deliver on Thursday, but not on Friday.
+meaning	No payment are due today.	No payment is due today. || No payments are due today.
+multi_sentence	He go to work every day. She drive him there.	He goes to work every day. She drives him there.
+multi_sentence	Can you open the door. I left my keys upstairs.	Can you open the door? I left my keys upstairs.
+multi_sentence	The room are cold. Please close the window.	The room is cold. Please close the window.
+multi_sentence	I did not finished the test. I will try again tomorrow.	I did not finish the test. I will try again tomorrow. || I didn't finish the test. I will try again tomorrow.

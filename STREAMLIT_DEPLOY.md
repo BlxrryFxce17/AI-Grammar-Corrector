@@ -1,9 +1,9 @@
 # Streamlit Cloud deployment
 
-Deploy the `deploy/streamlit-demo` branch of this repository from Streamlit Community Cloud. Use `app_streamlit.py` for the main file, Python 3.12, and no secrets. Choose a public app URL only after the deploy form confirms availability.
+Deploy `BlxrryFxce17/AI-Grammar-Corrector` from branch `main`, entry point `app_streamlit.py`, using Python 3.12. No secrets are required. The public app is intended to use `akash-ai-grammar-corrector.streamlit.app`.
 
-The public demo uses the tracked fine-tuned LoRA adapter with the public T5-Small base model. The first correction downloads the base model. It is cached for that process, and may reload after the free host sleeps or restarts. It does not require any API key or training dataset.
+The app loads the tracked LoRA adapter and a pinned, public T5-Small base checkpoint. The first submitted correction can take longer on a fresh process. The model is cached until the process restarts. On the public deployment, the dashboard is capped at 20 rows and does not load a separate BERTScore model.
 
-For an end-to-end test, paste `He go to school every day.` and select **Fix Grammar**. Check that the output is `He goes to school every day.`, the difference highlights are shown, and the download provides the corrected text. Try **Clear**, one built-in example, and the built-in Evaluation Dashboard test.
+To smoke-test the live editor, paste `He go to school every day.` and select **Fix Grammar**. Confirm the output is `He goes to school every day.`, inspect the differences and download controls, and run the built-in dashboard sample. Try `The invoice total are ₹2,450.75.` to confirm the amount and original currency survive correction. Confirm that the correct URL opens without signing into Streamlit.
 
-The public dashboard caps CSV size and row count, and reports ROUGE-L, BLEU, exact match, and character edit distance. It omits BERTScore so the app doesn't need to load a second neural model on the free tier. This deployment branch does not alter the training scripts or adapter weights.
+GitHub coordinates (owner, repository, branch, and entry point) identify a Streamlit app. To migrate branches, verify a new deployment before releasing the existing subdomain. See the [Streamlit deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
